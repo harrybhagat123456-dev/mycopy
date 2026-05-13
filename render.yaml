@@ -1,0 +1,32 @@
+# VJ-LinkProtector Bot — Render Deployment
+# ═══════════════════════════════════════════════════════════════════
+# This file tells Render how to build and run your service.
+# It works alongside (or instead of) the Dockerfile.
+# ═══════════════════════════════════════════════════════════════════
+
+services:
+  - type: web
+    name: vj-protector-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    plan: free
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: LOG_CHANNEL
+        sync: false
+      - key: SHORTNER_URL
+        sync: false
+      - key: SHORTNER_API
+        sync: false
+      - key: DATABASE_NAME
+        value: vj_protector.db
+      - key: PYTHON_VERSION
+        value: "3.10.13"

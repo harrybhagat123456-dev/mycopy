@@ -1,0 +1,28 @@
+# ═══════════════════════════════════════════════════════════════════
+#  VJ-LinkProtector Bot — Docker Compose
+#  Usage:  docker compose up -d
+# ═══════════════════════════════════════════════════════════════════
+
+services:
+  bot:
+    build: .
+    container_name: vj_protector_bot
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - API_ID=${API_ID}
+      - API_HASH=${API_HASH}
+      - BOT_TOKEN=${BOT_TOKEN}
+      - OWNER_ID=${OWNER_ID}
+      - LOG_CHANNEL=${LOG_CHANNEL}
+      - SHORTNER_URL=${SHORTNER_URL:-}
+      - SHORTNER_API=${SHORTNER_API:-}
+      - DATABASE_NAME=/app/data/vj_protector.db
+      - PORT=8080
+    volumes:
+      # Persist the SQLite database across container restarts
+      - bot_data:/app/data
+
+volumes:
+  bot_data:
